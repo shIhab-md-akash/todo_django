@@ -1,0 +1,74 @@
+{% extends 'base.html' %}
+{% block title %}My Tasks — TaskFlow{% endblock %}
+{% block content %}
+
+<div class="d-flex justify-content-between align-items-center flex-wrap mb-4">
+    <div>
+        <h2 class="mb-1">My Tasks</h2>
+        <p class="text-muted mb-0">{{ remaining }} remaining · {{ done }} completed · {{ total }} total</p>
+    </div>
+    <a href="{% url 'task-create' %}" class="btn btn-primary"><i class="bi bi-plus-lg"></i> New Task</a>
+</div>
+
+{% if total > 0 %}
+<div class="progress mb-4" style="height: 10px;">
+    {% widthratio done total 100 as percent %}
+    <div class="progress-bar" role="progressbar" style="width: {{ percent }}%;"></div>
+</div>
+{% endif %}
+
+<ul class="nav nav-pills mb-4">
+    <li class="nav-item">
+        <a class="nav-link {% if filter_by == 'all' %}active{% endif %}" href="?filter=all">All</a>
+    </li>
+    <li class="nav-item">
+        <a class="nav-link {% if filter_by == 'active' %}active{% endif %}" href="?filter=active">Active</a>
+    </li>
+    <li class="nav-item">
+        <a class="nav-link {% if filter_by == 'completed' %}active{% endif %}" href="?filter=completed">Completed</a>
+    </li>
+</ul>
+
+{% if tasks %}
+    <div class="task-grid">
+        {% for task in tasks %}
+        <div class="task-card priority-{{ task.priority }} {% if task.completed %}task-done{% endif %}">
+            <div class="d-flex justify-content-between align-items-start">
+                <div class="form-check">
+                    <form action="{% url 'task-toggle' task.pk %}" method="post" class="d-inline">
+                        {% csrf_token %}
+                        <input class="form-check-input toggle-checkbox" type="checkbox" onchange="this.form.submit()" {% if task.completed %}checked{% endif %}>
+                    </form>
+                    <span class="task-title">{{ task.title }}</span>
+                </div>
+                <span class="badge priority-badge-{{ task.priority }}">
+                    {{ task.get_priority_display }}
+                </span>
+            </div>
+            {% if task.description %}
+                <p class="task-desc">{{ task.description }}</p>
+            {% endif %}
+            <div class="d-flex justify-content-between align-items-center mt-3">
+                {% if task.due_date %}
+                    <small class="text-muted"><i class="bi bi-calendar3"></i> {{ task.due_date }}</small>
+                {% else %}
+                    <small class="text-muted">No due date</small>
+                {% endif %}
+                <div>
+                    <a href="{% url 'task-update' task.pk %}" class="btn btn-sm btn-outline-secondary"><i class="bi bi-pencil"></i></a>
+                    <a href="{% url 'task-delete' task.pk %}" class="btn btn-sm btn-outline-danger"><i class="bi bi-trash"></i></a>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+{% else %}
+    <div class="empty-state text-center py-5">
+        <i class="bi bi-clipboard-check"></i>
+        <h4 class="mt-3">Nothing here yet</h4>
+        <p class="text-muted">Add your first task to get started.</p>
+        <a href="{% url 'task-create' %}" class="btn btn-primary">Add a Task</a>
+    </div>
+{% endif %}
+
+{% endblock %}

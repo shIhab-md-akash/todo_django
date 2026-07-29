@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+{% block title %}TaskFlow — Organize your day{% endblock %}
+{% block content %}
+<div class="hero text-center">
+    <i class="bi bi-check2-square hero-icon"></i>
+    <h1>Stay on top of everything.</h1>
+    <p class="lead">TaskFlow is a clean, simple todo app to plan your day, set priorities, and actually get things done.</p>
+    <div class="mt-4">
+        <a href="{% url 'register' %}" class="btn btn-primary btn-lg me-2">Get Started — It's Free</a>
+        <a href="{% url 'login' %}" class="btn btn-outline-light btn-lg">Login</a>
+    </div>
+</div>
+
+<div class="row mt-5 g-4">
+    <div class="col-md-4">
+        <div class="feature-card">
+            <i class="bi bi-flag-fill"></i>
+            <h5>Set Priorities</h5>
+            <p>Mark tasks as low, medium, or high priority so you always know what matters most.</p>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="feature-card">
+            <i class="bi bi-calendar-event"></i>
+            <h5>Due Dates</h5>
+            <p>Add deadlines to your tasks and never lose track of what's coming up.</p>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="feature-card">
+            <i class="bi bi-shield-lock"></i>
+            <h5>Private & Yours</h5>
+            <p>Every account has its own tasks, secured behind a login only you have access to.</p>
+        </div>
+    </div>
+</div>
+{% endblock %}

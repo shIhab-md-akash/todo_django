@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% block title %}{{ heading }} — TaskFlow{% endblock %}
+{% block content %}
+<div class="form-card mx-auto">
+    <h3 class="mb-4">{{ heading }}</h3>
+    <form method="post" novalidate>
+        {% csrf_token %}
+        <div class="mb-3">
+            <label class="form-label">Title</label>
+            {{ form.title }}
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Description</label>
+            {{ form.description }}
+        </div>
+        <div class="row">
+            <div class="col-md-6 mb-3">
+                <label class="form-label">Priority</label>
+                {{ form.priority }}
+            </div>
+            <div class="col-md-6 mb-3">
+                <label class="form-label">Due Date</label>
+                {{ form.due_date }}
+            </div>
+        </div>
+        <div class="d-flex justify-content-end gap-2 mt-3">
+            <a href="{% url 'task-list' %}" class="btn btn-outline-secondary">Cancel</a>
+            <button type="submit" class="btn btn-primary">Save Task</button>
+        </div>
+    </form>
+</div>
+{% endblock %}

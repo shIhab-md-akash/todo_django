@@ -1,0 +1,210 @@
+:root {
+    --primary: #6C63FF;
+    --primary-dark: #564fd8;
+    --bg: #f4f5fb;
+    --card-bg: #ffffff;
+    --text: #2c2c3e;
+    --muted: #8a8aa3;
+    --low: #4CAF50;
+    --medium: #FFA726;
+    --high: #EF5350;
+}
+
+* {
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+}
+
+/* Navbar */
+.navbar {
+    background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+    box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+    padding-top: 0.9rem;
+    padding-bottom: 0.9rem;
+}
+
+.navbar-brand {
+    font-weight: 700;
+    font-size: 1.4rem;
+}
+
+.nav-link {
+    color: rgba(255,255,255,0.9) !important;
+    font-weight: 500;
+}
+
+/* Hero */
+.hero {
+    background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+    color: white;
+    border-radius: 20px;
+    padding: 4rem 2rem;
+    margin-top: 1rem;
+}
+
+.hero-icon {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+}
+
+.hero h1 {
+    font-weight: 700;
+    font-size: 2.5rem;
+}
+
+.hero .lead {
+    max-width: 600px;
+    margin: 0 auto;
+    opacity: 0.9;
+}
+
+.hero .btn-outline-light:hover {
+    color: var(--primary-dark);
+}
+
+/* Feature cards */
+.feature-card {
+    background: var(--card-bg);
+    border-radius: 16px;
+    padding: 2rem;
+    text-align: center;
+    height: 100%;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.05);
+    transition: transform 0.2s ease;
+}
+
+.feature-card:hover {
+    transform: translateY(-4px);
+}
+
+.feature-card i {
+    font-size: 2rem;
+    color: var(--primary);
+    margin-bottom: 0.75rem;
+    display: block;
+}
+
+/* Task grid */
+.task-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 1rem;
+}
+
+.task-card {
+    background: var(--card-bg);
+    border-radius: 14px;
+    padding: 1.25rem 1.5rem;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.06);
+    border-left: 5px solid var(--medium);
+    transition: box-shadow 0.2s ease;
+}
+
+.task-card:hover {
+    box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+}
+
+.task-card.priority-L { border-left-color: var(--low); }
+.task-card.priority-M { border-left-color: var(--medium); }
+.task-card.priority-H { border-left-color: var(--high); }
+
+.task-card.task-done {
+    opacity: 0.6;
+}
+
+.task-card.task-done .task-title {
+    text-decoration: line-through;
+    color: var(--muted);
+}
+
+.task-title {
+    font-weight: 600;
+    margin-left: 0.4rem;
+}
+
+.task-desc {
+    color: var(--muted);
+    font-size: 0.9rem;
+    margin: 0.5rem 0 0 0;
+}
+
+.toggle-checkbox {
+    width: 1.15em;
+    height: 1.15em;
+    cursor: pointer;
+}
+
+.badge.priority-badge-L { background: var(--low); }
+.badge.priority-badge-M { background: var(--medium); }
+.badge.priority-badge-H { background: var(--high); }
+
+/* Progress bar */
+.progress-bar {
+    background: linear-gradient(90deg, var(--primary), var(--primary-dark));
+}
+
+/* Nav pills */
+.nav-pills .nav-link {
+    color: var(--text) !important;
+    background: var(--card-bg);
+    margin-right: 0.5rem;
+    border-radius: 20px;
+    font-size: 0.9rem;
+}
+
+.nav-pills .nav-link.active {
+    background: var(--primary) !important;
+    color: white !important;
+}
+
+/* Empty state */
+.empty-state i {
+    font-size: 3rem;
+    color: var(--muted);
+}
+
+/* Forms */
+.form-card {
+    background: var(--card-bg);
+    border-radius: 16px;
+    padding: 2.5rem;
+    max-width: 520px;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.06);
+}
+
+.form-control, .form-select,
+input[type="text"], input[type="password"] {
+    border-radius: 10px;
+    padding: 0.6rem 0.9rem;
+    border: 1px solid #e0e0ec;
+    width: 100%;
+    margin-top: 0.25rem;
+}
+
+.form-control:focus, .form-select:focus,
+input[type="text"]:focus, input[type="password"]:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 0.2rem rgba(108, 99, 255, 0.15);
+}
+
+.btn-primary {
+    background: var(--primary);
+    border-color: var(--primary);
+    border-radius: 10px;
+    font-weight: 500;
+    padding: 0.55rem 1.3rem;
+}
+
+.btn-primary:hover {
+    background: var(--primary-dark);
+    border-color: var(--primary-dark);
+}
+
+.btn-outline-secondary, .btn-outline-danger {
+    border-radius: 10px;
+}
